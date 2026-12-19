@@ -1,0 +1,390 @@
+@import "tailwindcss";
+
+:root {
+  --umber-950: #0c0100;
+  --umber-900: #1a0a02;
+  --umber-800: #240a00;
+  --bronze: #914916;
+  --amber: #ab6a23;
+  --amber-glow: #d98a2b;
+  --amber-light: #f2ca7c;
+  --cream: #f6e7cf;
+  --rose-gold: #e8b4a0;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  color-scheme: dark;
+}
+
+@theme {
+  --color-umber-950: #0c0100;
+  --color-umber-900: #1a0a02;
+  --color-umber-800: #240a00;
+  --color-bronze: #914916;
+  --color-amber: #ab6a23;
+  --color-amber-glow: #d98a2b;
+  --color-amber-light: #f2ca7c;
+  --color-cream: #f6e7cf;
+  --color-rose-gold: #e8b4a0;
+
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--umber-950);
+    color: var(--cream);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--umber-950);
+    color: var(--cream);
+    overflow-x: clip;
+    line-height: 1.5;
+  }
+
+  :where(a:any-link, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--amber-light);
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Visually hidden utility (accessible to screen readers; revealed on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Umber-tinted glass surfaces */
+.capsule-glass-pill {
+  background: linear-gradient(
+    145deg,
+    rgba(36, 10, 0, 0.72) 0%,
+    rgba(26, 10, 2, 0.78) 55%,
+    rgba(12, 1, 0, 0.84) 100%
+  );
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid rgba(217, 138, 43, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(242, 202, 124, 0.14),
+    inset 0 0 28px rgba(171, 106, 35, 0.08),
+    0 20px 50px -12px rgba(12, 1, 0, 0.85);
+}
+
+.capsule-glass-letter {
+  background: linear-gradient(
+    160deg,
+    rgba(26, 10, 2, 0.86) 0%,
+    rgba(18, 5, 1, 0.90) 52%,
+    rgba(12, 1, 0, 0.94) 100%
+  );
+  backdrop-filter: blur(22px) saturate(120%);
+  -webkit-backdrop-filter: blur(22px) saturate(120%);
+  border: 1px solid rgba(217, 138, 43, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(242, 202, 124, 0.16),
+    inset 0 0 42px rgba(145, 73, 22, 0.10),
+    0 28px 80px -16px rgba(12, 1, 0, 0.95);
+}
+
+.capsule-glass-modal {
+  background: linear-gradient(
+    150deg,
+    rgba(26, 10, 2, 0.94) 0%,
+    rgba(16, 4, 1, 0.96) 55%,
+    rgba(12, 1, 0, 0.98) 100%
+  );
+  backdrop-filter: blur(26px) saturate(125%);
+  -webkit-backdrop-filter: blur(26px) saturate(125%);
+  border: 1px solid rgba(217, 138, 43, 0.28);
+  box-shadow:
+    inset 0 1px 0 0 rgba(242, 202, 124, 0.18),
+    inset 0 0 46px rgba(171, 106, 35, 0.10),
+    0 32px 96px -12px rgba(0, 0, 0, 0.96);
+}
+
+.capsule-photo-card {
+  background: linear-gradient(
+    160deg,
+    rgba(26, 10, 2, 0.78) 0%,
+    rgba(12, 1, 0, 0.90) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(217, 138, 43, 0.26);
+  box-shadow:
+    inset 0 1px 0 0 rgba(242, 202, 124, 0.14),
+    0 18px 42px -12px rgba(12, 1, 0, 0.85);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capsule-photo-card:hover,
+.capsule-photo-card:focus-visible {
+  border-color: rgba(242, 202, 124, 0.52);
+  box-shadow:
+    inset 0 1px 0 0 rgba(242, 202, 124, 0.24),
+    0 22px 54px -12px rgba(12, 1, 0, 0.92),
+    0 0 28px -6px rgba(217, 138, 43, 0.24);
+}
+
+/* ============================================================================
+   Capsule Video Stage Geometry
+   - Landscape / desktop: 16:9 cover frame centered in viewport
+   - Portrait phones/tablets: ~2x width 16:9 band centered on capsule (47%, 50%)
+     with feathered top and bottom CSS mask so umber sky & embers surround it
+   ============================================================================ */
+.capsule-stage-frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100dvh * 16 / 9));
+  height: max(100dvh, calc(100vw * 9 / 16));
+  transform: translate3d(-50%, -50%, 0);
+}
+
+@media (orientation: portrait) {
+  .capsule-stage-frame {
+    width: 200vw;
+    height: calc(200vw * 9 / 16);
+    transform: translate3d(-47%, -50%, 0);
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.92) 17%,
+      #000 26%,
+      #000 74%,
+      rgba(0, 0, 0, 0.92) 83%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 0, 0, 0.92) 17%,
+      #000 26%,
+      #000 74%,
+      rgba(0, 0, 0, 0.92) 83%,
+      transparent 100%
+    );
+  }
+}
+
+@media (orientation: portrait) and (min-width: 640px) {
+  .capsule-stage-frame {
+    width: 166vw;
+    height: calc(166vw * 9 / 16);
+  }
+}
+
+/* Camera move in OPENED state */
+.capsule-camera-layer {
+  transform-origin: 48% 45%;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capsule-camera-layer[data-opened="true"] {
+  transform: translate3d(0, -18%, 0) scale(1.15);
+}
+
+@media (orientation: portrait) {
+  .capsule-camera-layer[data-opened="true"] {
+    transform: translate3d(0, -21%, 0) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capsule-camera-layer {
+    transition: none;
+  }
+}
+
+/* READY seam breathing pulse overlay (screen-blended at capsule center 47%, 50%) */
+.ready-seam-pulse {
+  background: radial-gradient(
+    ellipse 42% 30% at 50% 50%,
+    rgba(242, 202, 124, 0.42) 0%,
+    rgba(217, 138, 43, 0.22) 38%,
+    rgba(171, 106, 35, 0.06) 66%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.28;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ready-seam-pulse {
+    animation: seam-breathe 4.4s ease-in-out infinite;
+  }
+
+  .ken-burns-active {
+    animation: subtle-ken-burns 24s ease-in-out infinite alternate;
+  }
+}
+
+.motion-paused .ready-seam-pulse,
+.motion-paused .ken-burns-active {
+  animation-play-state: paused !important;
+}
+
+@keyframes seam-breathe {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(-50%, -50%, 0) scale(0.96);
+  }
+  50% {
+    opacity: 0.56;
+    transform: translate3d(-50%, -50%, 0) scale(1.06);
+  }
+}
+
+@keyframes subtle-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.04) translate3d(-0.7%, -0.5%, 0);
+  }
+}
+
+/* Native <dialog> lightbox with top-layer transitions & scroll containment */
+dialog.capsule-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--cream);
+  max-width: min(94vw, 60rem);
+  max-height: min(92dvh, 48rem);
+  width: 100%;
+  overflow: visible;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.capsule-dialog {
+    transform: scale(0.96) translate3d(0, 8px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog.capsule-dialog {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.capsule-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.capsule-dialog:is([open]):where(:not([data-closing])) {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.capsule-dialog:is([open]):where(:not([data-closing])) {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@starting-style {
+  dialog.capsule-dialog[open] {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    dialog.capsule-dialog[open] {
+      transform: scale(0.96) translate3d(0, 8px, 0);
+    }
+  }
+}
+
+dialog.capsule-dialog::backdrop {
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(26, 10, 2, 0.84) 0%,
+    rgba(12, 1, 0, 0.94) 75%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition-property: opacity, display, overlay;
+  transition-duration: 0.26s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+}
+
+dialog.capsule-dialog:is([open]):where(:not([data-closing]))::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  dialog.capsule-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Custom subtle amber scrollbars for horizontal photo strip */
+.capsule-strip-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(217, 138, 43, 0.35) transparent;
+}
+
+.capsule-strip-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.capsule-strip-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.capsule-strip-scroll::-webkit-scrollbar-thumb {
+  background: rgba(217, 138, 43, 0.32);
+  border-radius: 9999px;
+}
+
+@media (forced-colors: active) {
+  .capsule-glass-pill,
+  .capsule-glass-letter,
+  .capsule-glass-modal,
+  .capsule-photo-card {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+}

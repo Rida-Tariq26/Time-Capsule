@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/capsule.ts": {
+      "includeFiles": "server/capsule-assets/**"
+    }
+  }
+}

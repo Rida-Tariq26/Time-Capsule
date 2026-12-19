@@ -1,0 +1,1 @@
+{"root":["./vite.config.ts","./api/capsule.ts","./server/capsule.content.ts","./server/capsulehandler.ts","./src/config/capsule.config.ts","./src/types/capsule.ts"],"version":"5.8.3"}
