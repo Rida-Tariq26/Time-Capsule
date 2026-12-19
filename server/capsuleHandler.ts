@@ -2,17 +2,17 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import path from 'node:path';
-import { capsuleConfig } from '../src/config/capsule.config';
+import { capsuleConfig } from '../src/config/capsule.config.js';
 import type {
   CapsuleApiResponse,
   CapsuleChapterClient,
   CapsulePhotoClient,
-} from '../src/types/capsule';
+} from '../src/types/capsule.js';
 import {
   CAPSULE_SECRET_CONTENT,
   type ServerCapsuleContent,
   type ServerCapsulePhoto,
-} from './capsule.content';
+} from './capsule.content.js';
 
 const ASSET_DIR = path.resolve(process.cwd(), 'server', 'capsule-assets');
 

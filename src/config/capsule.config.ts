@@ -1,4 +1,4 @@
-import type { CapsuleConfig } from '../types/capsule';
+import type { CapsuleConfig } from '../types/capsule.js';
 
 /**
  * SINGLE SOURCE OF TRUTH (Client-Safe Metadata)

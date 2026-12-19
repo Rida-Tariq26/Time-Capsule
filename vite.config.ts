@@ -1,7 +1,7 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import { handleCapsuleRequest } from './server/capsuleHandler';
+import { handleCapsuleRequest } from './server/capsuleHandler.js';
 
 function localCapsuleApiPlugin(): Plugin {
   return {
